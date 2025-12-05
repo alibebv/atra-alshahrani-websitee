@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مؤسسة عطرة سعيد مفرح الشهراني | مقاولات عامة في عسير (خميس مشيط وأبها)</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /*=======================================================
+          إعادة الضبط الأساسية والخطوط
+          =======================================================*/
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        :root {
+            /* الألوان الجديدة: الأزرق البحري، الرمادي، والأزرق السماوي */
+            --primary-color: #1a237e;      /* أزرق بحري عميق (قاعدة) */
+            --accent-color: #00bcd4;       /* أزرق سماوي لامع (تمييز) */
+            --text-color: #37474f;          /* رمادي داكن للنصوص */
+            --bg-light: #eceff1;           /* خلفية فاتحة */
+            --bg-white: #ffffff;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-light);
+            color: var(--text-color);
+            direction: rtl; 
+            text-align: right;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+        
+        /*=======================================================
+          الشريط العلوي (Header) - شكل هندسي صلب
+          =======================================================*/
+        header {
+            background: var(--primary-color);
+            color: var(--bg-white);
+            padding: 18px 0;
+            /* ظل خفيف لإبراز الشريط */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); 
+        }
+        
+        header h1 {
+            float: right;
+            font-size: 1.9em;
+        }
+        
+        header nav {
+            float: left;
+            margin-top: 5px;
+        }
+        
+        header nav a {
+            color: var(--bg-white);
+            text-decoration: none;
+            font-size: 1em;
+            margin-right: 25px;
+            transition: color 0.3s;
+            /* شكل الخط السفلي عند التمرير */
+            border-bottom: 2px solid transparent; 
+        }
+        
+        header nav a:hover {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        /*=======================================================
+          قسم الأبطال (Hero) - تركيز بصري
+          =======================================================*/
+        .hero-section {
+            background: var(--primary-color); 
+            background-image: linear-gradient(rgba(26, 35, 126, 0.9), rgba(26, 35, 126, 0.7)); /* تظليل لوني */
+            color: var(--bg-white);
+            padding: 120px 0;
+            text-align: center;
+        }
+        
+        .hero-section h2 {
+            font-size: 3.5em;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .hero-section .slogan {
+            font-size: 1.7em;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: var(--primary-color); /* عكس الألوان */
+            padding: 15px 40px;
+            text-decoration: none;
+            font-size: 1.3em;
+            border-radius: 5px; /* زوايا مربعة نسبياً */
+            margin-top: 30px;
+            transition: all 0.3s;
+            font-weight: 700;
+            border: 2px solid var(--accent-color);}
+        
+        .cta-button:hover {
+            background: transparent;
+            color: var(--accent-color);
+        }
+        
+        /*=======================================================
+          الأقسام العامة والعناوين - خطوط هندسية
+          =======================================================*/
+        section {
+            padding: 80px 0;
+        }
+        
+        section h3 {
+            color: var(--primary-color);
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            font-weight: 700;
+        }
+        
+        /* خط فاصل هندسي تحت العناوين */
+        section h3::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 6px; /* خط سميك */
+            background: var(--accent-color);
+            margin: 15px auto 0;
+            transform: skewX(-20deg); /* شكل مائل هندسي حاد */
+        }
+        
+        /*=======================================================
+          قسم الخدمات (Services) - شكل شبكي احترافي
+          =======================================================*/
+        .services-section {
+            background-color: var(--bg-light);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .service-item {
+            background: var(--bg-white);
+            padding: 35px;
+            border-radius: 5px; 
+            /* ظل عميق لإحساس الصلابة */
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08); 
+            transition: transform 0.4s, box-shadow 0.4s;
+            border-top: 5px solid var(--primary-color); /* خط أساسي صلب */
+        }
+        
+        .service-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .service-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+        
+        /*=======================================================
+          قسم المشاريع (Projects) - معرض منظم (مع تنسيق الصور)
+          =======================================================*/
+        .projects-section {
+            background-color: var(--bg-white);
+        }
+        
+        .projects-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .project-item {
+            background: var(--bg-white);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            overflow: hidden; 
+            border-radius: 5px;
+            cursor: pointer; 
+        }
+
+        .project-item img {
+            width: 100%;
+            height: 250px; /* تحديد ارتفاع موحد لجميع الصور */
+            object-fit: cover; /* لضمان ملء الصورة للمساحة دون تشويه */
+            transition: opacity 0.3s;
+            display: block;
+        }
+
+        .project-item p {
+            padding: 15px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            border-top: 2px solid var(--bg-light);
+            margin-bottom: 0;
+            font-size: 0.95em;
+        }
+
+        .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        
+        /*=======================================================
+          قسم الاتصال (Contact)
+          =======================================================*/
+        .contact-section {
+            background-color: var(--primary-color);color: var(--bg-white);
+            text-align: center;
+            padding: 70px 0;
+        }
+        
+        .contact-button {
+            background: var(--accent-color);
+            color: var(--primary-color);
+            padding: 18px 50px;
+            font-size: 1.7em;
+            border-radius: 5px;
+        }
+        
+        .contact-button:hover {
+            background: var(--bg-white);
+        }
+        
+        /*=======================================================
+          تذييل الصفحة (Footer)
+          =======================================================*/
+        footer {
+            background: #37474f; /* لون رمادي غامق */
+            color: #bdbdbd;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 0.9em;
+        }
+        
+        /*=======================================================
+          استجابة التصميم للأجهزة الصغيرة
+          =======================================================*/
+        @media (max-width: 768px) {
+            header h1, header nav {
+                float: none;
+                text-align: center;
+            }
+        
+            header nav a {
+                display: block;
+                margin: 5px 0;
+            }
+
+            .projects-gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        
+            .hero-section h2 {
+                font-size: 2.2em;
+            }
+        
+            section {
+                padding: 50px 0;
+            }
+        }
+    </style>
+    </head>
+<body>
+    
+    <header>
+        <div class="container">
+            <h1>مؤسسة عطرة سعيد مفرح الشهراني</h1>
+            <nav>
+                <a href="#about">عن المؤسسة</a>
+                <a href="#services">خدماتنا</a>
+                <a href="#projects">أعمالنا</a>
+                <a href="#contact">تواصل معنا</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <p class="slogan">18 عاماً من التميز والإتقان في المقاولات والهندسة المعمارية بمنطقة عسير</p>
+            <h2>نحول رؤيتكم المعمارية إلى واقع بأعلى معايير الجودة والالتزام</h2>
+            <div class="contact-info">
+                <a href="tel:0558423032" class="cta-button">للاستفسار والتنفيذ: 0558423032</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="container">
+            <h3>🔑 عطرة سعيد مفرح الشهراني - خبرة الـ 18 عاماً</h3>
+            <p>مؤسسة عطرة سعيد مفرح الشهراني هي كيان هندسي متخصص في تقديم حلول المقاولات المتكاملة والإشراف الهندسي المباشر. خبرتنا التي تمتد لأكثر من 18 عاماً في منطقة عسير (خميس مشيط وأبها والمناطق المجاورة) هي ضمان لالتزامنا بأعلى معايير الجودة والسلامة في كافة مراحل التنفيذ.</p>
+            <p>نحن نعمل على تحويل التصاميم الهندسية إلى مبانٍ ذات جودة عالية، مع التركيز على الكفاءة التشغيلية والجمالية المعمارية. مهمتنا هي بناء شراكة طويلة الأمد مبنية على الثقة والإنجاز.</p>
+        </div>
+    </section>
+
+    <section id="services" class="services-section">
+        <div class="container">
+            <h3>🛠️ خدمات المؤسسة الشاملة (تنفيذ، تشطيب، وترميم)</h3>
+            <div class="services-grid">
+                <div class="service-item">
+                    <h4>بناء وتأسيس الهياكل</h4>
+                    <p>تنفيذ متكامل لجميع المراحل الإنشائية لكافة أنواع المباني (فلل، عمائر، مستودعات) من الأساسات حتى الهيكل الخرساني.</p>
+                </div>
+                <div class="service-item">
+                    <h4>أعمال التشطيب والتسليم</h4>
+                    <p>تشطيبات داخلية وخارجية فاخرة: لياسة، دهانات، تركيب البلاط والسيراميك، أعمال الكهرباء والسباكة.</p>
+                </div>
+                <div class="service-item">
+                    <h4>ترميم وصيانة المباني</h4><p>ترميم شامل للعمائر والمنازل القديمة ومعالجة التشققات وإعادة تأهيل الواجهات وتجديد المرافق.</p>
+                </div>
+                <div class="service-item">
+                    <h4>تنفيذ الملاحق والاستراحات</h4>
+                    <p>بناء وتجهيز الملاحق العلوية والأرضية والاستراحات والهناجر والمستودعات بكفاءة عالية وسرعة في الإنجاز.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <h3>🖼️ سجل أعمال عطرة سعيد الشهراني</h3>
+            <p>بعض من أعمالنا المنجزة التي تعكس مستوى الخبرة والجودة في التنفيذ والالتزام بالمواعيد.</p>
+            <div class="projects-gallery">
+                
+                <div class="project-item">
+                    <img src="https://i.ibb.co/RTZDQHk2/IMG-20251205-WA0015.jpg" alt="مشروع عمارة سكنية">
+                    <p>عمارة سكنية قيد التنفيذ (المرحلة الإنشائية)</p>
+                </div>
+                
+                <div class="project-item">
+                    <img src="https://i.ibb.co/5hfntQ6D/IMG-20251205-WA0016.jpg" alt="مشروع فيلا قيد الإنشاء">
+                    <p>فيلا سكنية ذات تصميم حديث (مرحلة البناء)</p>
+                </div>
+                
+                <div class="project-item">
+                    <img src="https://i.ibb.co/KpS19bWd/IMG-20251205-WA0013.jpg" alt="أعمال خرسانة وتسليح">
+                    <p>جودة عالية في أعمال الخرسانة والتسليح</p>
+                </div>
+                
+                <div class="project-item">
+                    <img src="https://i.ibb.co/jPjmz777/IMG-20251205-WA0011.jpg" alt="مراحل متقدمة في البناء">
+                    <p>تنفيذ متقن ومراحل بناء متقدمة</p>
+                </div>
+                
+                <div class="project-item">
+                    <img src="https://i.ibb.co/7tkRwFBK/IMG-20251205-WA0014.jpg" alt="تفاصيل الهيكل الخرساني">
+                    <p>دقة في تفاصيل الهيكل الخرساني والجدران</p>
+                </div>
+                
+                <div class="project-item">
+                    <img src="https://i.ibb.co/KctR1pqr/IMG-20251205-WA0012.jpg" alt="عمل الأساسات">
+                    <p>بداية العمل على الأساسات والبنية التحتية</p>
+                </div>
+
+                 <div class="project-item">
+                    <img src="https://i.ibb.co/8gZYsvh3/IMG-20251205-WA0010.jpg" alt="بناء السور الخارجي">
+                    <p>أعمال بناء السور والتشطيبات الخارجية الأولية</p>
+                </div>
+                
+                <div class="project-item">
+                    <img src="https://i.ibb.co/FqyygGGX/IMG-20251205-WA0006.jpg" alt="منظر عام للموقع">
+                    <p>إدارة موقع العمل وتنظيم مواد البناء</p>
+                </div>
+                
+                <div class="project-item">
+                    <img src="https://i.ibb.co/spCYd9mc/IMG-20251205-WA0005.jpg" alt="منظر عام للموقع 2">
+                    <p>مشروع قيد التنفيذ والالتزام بالجودة</p>
+                </div>
+                
+            </div>
+            <p class="note">للاطلاع على محفظة الأعمال الكاملة وشهادات العملاء، يرجى التواصل معنا.</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h3>📞 نبني المستقبل معاً. تواصلوا معنا اليوم!</h3>
+            <p>مؤسسة عطرة سعيد مفرح الشهراني في خدمتكم في منطقة عسير. اتصلوا الآن للحصول على استشارة فنية أو عرض سعر.</p>
+            <a href="tel:0558423032" class="contact-button">اتصال مباشر: 0558423032</a>
+            <p class="whatsapp-link">متاحون أيضاً عبر واتساب على نفس الرقم: 0558423032</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024. مؤسسة عطرة سعيد مفرح الشهراني. جميع الحقوق محفوظة.</p>
+            <p>تصميم بمواصفات هندسية عالية.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
